@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac's 30th Birthday Bash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+<style>
+/* Layout: poster-banner headline, then a three-up hero (chalet | poster photo | wood interior),
+   details as a ruled list, RSVP card, and a loose "exhibits" collage. */
+:root {
+  --bg: #eef2f4;
+  --surface: #ffffff;
+  --fg: #14181b;
+  --muted: #55606a;
+  --rule: #c9d2d8;
+  --accent: #b8541a;
+  --accent-fg: #ffffff;
+  --alpine: #2a5a86;
+  --note-bg: #14181b;
+  --note-fg: #f2f5f7;
+  --ok: #1f7a4d;
+  --font-display: "Caprasimo", "Cooper Black", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101315; --surface: #1a1f22; --fg: #eceff1; --muted: #a2adb5; --rule: #323a40;
+    --accent: #ec8a45; --accent-fg: #14181b; --alpine: #7db0dd;
+    --note-bg: #eceff1; --note-fg: #14181b; --ok: #5cc590;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101315; --surface: #1a1f22; --fg: #eceff1; --muted: #a2adb5; --rule: #323a40;
+  --accent: #ec8a45; --accent-fg: #14181b; --alpine: #7db0dd;
+  --note-bg: #eceff1; --note-fg: #14181b; --ok: #5cc590;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+}
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, .display { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0; }
+
+/* headline */
+header { padding-block: 40px 28px; display: grid; gap: 14px; }
+h1 { font-size: clamp(2.1rem, 6.4vw, 4.4rem); line-height: 1.02; letter-spacing: -0.01em; }
+h1 .small { display: block; color: var(--accent); font-size: 0.62em; margin-top: 0.25em; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 14px; align-items: center; }
+.hero figure { margin: 0; position: relative; overflow: hidden; border-radius: 4px; background: var(--rule); }
+.hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero .side { aspect-ratio: 3 / 4.3; }
+.hero .centre { aspect-ratio: 3 / 4; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.hero .centre img { object-position: 50% 50%; }
+.hero .side.ext img { object-position: 62% 50%; }
+.tag {
+  position: absolute; left: 10px; bottom: 10px;
+  background: var(--note-bg); color: var(--note-fg);
+  font-size: 0.72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+  padding: 4px 8px; border-radius: 2px;
+}
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr 1fr; }
+  .hero .centre { grid-column: 1 / -1; order: -1; aspect-ratio: 3 / 4; }
+  .hero .side { aspect-ratio: 4 / 5; }
+}
+
+/* details */
+.details { padding-block: 56px 24px; display: grid; gap: 0; }
+.row { display: grid; grid-template-columns: 9rem 1fr; gap: 8px 28px; padding-block: 20px; border-top: 1px solid var(--rule); }
+.row:last-child { border-bottom: 1px solid var(--rule); }
+.row dt { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.1; color: var(--accent); }
+.row dd { margin: 0; font-size: 1.12rem; min-width: 0; overflow-wrap: anywhere; }
+.row dd strong { font-weight: 700; }
+.row dd .sub { display: block; color: var(--muted); font-size: 0.95rem; }
+.row a { color: var(--alpine); font-weight: 500; }
+.row.important dd { background: var(--note-bg); color: var(--note-fg); padding: 16px 18px; border-radius: 4px; }
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+dl { margin: 0; }
+
+/* rsvp */
+.rsvp { padding-block: 40px 56px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; align-items: start; }
+.rsvp h2 { font-size: clamp(1.8rem, 4.4vw, 2.8rem); line-height: 1.05; }
+.rsvp .lede { color: var(--muted); margin: 14px 0 0; max-width: 34ch; }
+@media (max-width: 820px) { .rsvp { grid-template-columns: 1fr; gap: 20px; } }
+form { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 24px; display: grid; gap: 18px; min-width: 0; }
+.field { display: grid; gap: 6px; min-width: 0; }
+label, .label { font-weight: 700; font-size: 0.95rem; }
+.opt { font-weight: 400; color: var(--muted); }
+input[type=text], select, textarea {
+  width: 100%; font: inherit; color: var(--fg); background: var(--bg);
+  border: 1.5px solid var(--rule); border-radius: 4px; padding: 12px 12px; min-width: 0;
+}
+textarea { min-height: 84px; resize: vertical; }
+select { appearance: auto; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--alpine); outline-offset: 2px;
+}
+.followups { display: grid; gap: 18px; padding: 16px; border-left: 4px solid var(--accent); background: var(--bg); border-radius: 0 4px 4px 0; }
+button.primary {
+  font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 4px;
+  background: var(--accent); color: var(--accent-fg); padding: 14px 20px;
+}
+button.primary:disabled { opacity: .6; cursor: progress; }
+button.ghost { font: inherit; cursor: pointer; background: none; border: 1.5px solid var(--rule); color: var(--fg); border-radius: 4px; padding: 8px 14px; }
+.status { margin: 0; font-weight: 500; }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--accent); }
+.fallback { display: grid; gap: 10px; }
+.fallback textarea { min-height: 120px; font-size: 0.95rem; }
+.hint { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+.cal { display: grid; gap: 10px; padding: 16px; border: 1.5px solid var(--rule); border-radius: 4px; }
+.cal .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+a.btn { font: inherit; text-decoration: none; color: var(--fg); border: 1.5px solid var(--rule); border-radius: 4px; padding: 8px 14px; display: inline-block; }
+/* guest list (owner only) */
+.owner { padding-block: 8px 56px; }
+.owner h2 { font-size: 1.8rem; margin-bottom: 16px; }
+.counts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.count { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px; min-width: 7.5rem; }
+.count b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.count span { font-size: 0.8rem; color: var(--muted); }
+.tablebox { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 0.75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+
+/* exhibits */
+.exhibits { padding-block: 24px 64px; }
+.exhibits h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.exhibits .eyebrow { margin-bottom: 8px; }
+.collage { column-count: 3; column-gap: 16px; margin-top: 26px; }
+@media (max-width: 720px) { .collage { column-count: 2; column-gap: 12px; } }
+.collage figure { break-inside: avoid; margin: 0 0 16px; background: var(--surface); padding: 8px 8px 10px; border: 1px solid var(--rule); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.collage figure:nth-child(odd) { transform: rotate(-1.2deg); }
+.collage figure:nth-child(even) { transform: rotate(1deg); }
+.collage img { display: block; width: 100%; height: auto; }
+.collage figcaption { font-size: 0.78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding-top: 8px; }
+
+footer { border-top: 1px solid var(--rule); padding-block: 28px 40px; color: var(--muted); font-size: 0.92rem; }
+@media (prefers-reduced-motion: no-preference) {
+  button.primary { transition: transform .12s ease; }
+  button.primary:active { transform: translateY(1px); }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Isaac turns 30 · Klosters · March 2027</p>
+    <h1>No, I'm not getting married… <span class="small">but I am celebrating my 30th birthday</span></h1>
+  </header>
+
+  <section class="hero" aria-label="Photos of the chalet and of Isaac">
+    <figure class="side ext"><img src="exterior.jpg" alt="The chalet under fresh snow, with snowy peaks behind it" width="1200" height="900"><span class="tag">The chalet</span></figure>
+    <figure class="centre"><img src="poster.jpg" alt="Isaac standing next to a huge black felt banner that reads: Pants shitter and proud, P.S. jerk-off too (and I wear glasses)" width="1100" height="1467"></figure>
+    <figure class="side int"><img src="interior.jpg" alt="Sunlit wooden interior with log beds and a tree-trunk pillar" width="1200" height="900"><span class="tag">Inside</span></figure>
+  </section>
+
+  <section class="details" aria-label="Event details">
+    <dl>
+      <div class="row"><dt>What</dt><dd><strong>Isaac's 30th Birthday Bash</strong></dd></div>
+      <div class="row"><dt>When</dt><dd><strong>Sat–Sun 20–21 March 2027</strong></dd></div>
+      <div class="row"><dt>Where</dt><dd><strong>Mätteliweg, Klosters-Serneus, Graubünden, 7252</strong>
+        <span class="sub"><a href="https://www.google.com/maps/search/?api=1&query=M%C3%A4tteliweg%2C+Klosters-Serneus%2C+7252" target="_blank" rel="noopener">Open in Google Maps</a></span></dd></div>
+      <div class="row"><dt>Why</dt><dd>Somehow managed to get to this point, hah!</dd></div>
+      <div class="row important"><dt>Important info</dt><dd>The chalet is on me. Just bring yourselves (and perhaps a bottle or two!)</dd></div>
+    </dl>
+  </section>
+
+  <section class="rsvp" id="rsvp" aria-labelledby="rsvp-h">
+    <div>
+      <p class="eyebrow">RSVP by 31 December 2026</p>
+      <h2 id="rsvp-h">Are you coming?</h2>
+      <p class="lede">If you would like to join, please kindly RSVP with this form by <strong>31 December 2026</strong>, so I can organise logistics.</p>
+    </div>
+
+    <form id="rsvp-form" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="attending">Are you coming?</label>
+        <select id="attending" name="attending" required>
+          <option value="">Choose one…</option>
+          <option value="yes">Yes please</option>
+          <option value="no">No – unfortunately I cannot and I am little bit heart broken to miss out on this</option>
+        </select>
+      </div>
+      <div class="followups" id="yes-fields" hidden>
+        <div class="field">
+          <label for="parking">Do you need indoor car parking?</label>
+          <select id="parking" name="parking">
+            <option value="">Choose one…</option>
+            <option value="yes">Yes please</option>
+            <option value="no">No thanks</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="room">Are you okay sharing a room?</label>
+          <select id="room" name="room">
+            <option value="">Choose one…</option>
+            <option value="yes">Yes, happy to share</option>
+            <option value="no">I'd rather have my own room if possible</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="note">Anything else I should know? <span class="opt">(optional)</span></label>
+        <textarea id="note" name="note" placeholder="Dietary needs, arrival time, who you're travelling with…"></textarea>
+      </div>
+      <button class="primary" type="submit" id="submit">Send my RSVP</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="fallback" id="fallback" hidden>
+        <p class="hint" id="fallback-hint"></p>
+        <textarea id="fallback-text" readonly aria-label="Your RSVP as text"></textarea>
+        <div><button type="button" class="ghost" id="copy">Copy my answer</button></div>
+      </div>
+    <div class="cal" id="cal" hidden>
+        <p class="label" style="margin:0">Add it to your calendar</p>
+        <div class="btns">
+          <a class="btn" id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+          <button type="button" class="ghost" id="ics">Apple / Outlook (.ics file)</button>
+        </div>
+        <p class="hint" id="cal-msg" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+    <section class="exhibits" aria-labelledby="ex-h">
+    <p class="eyebrow">For your entertainment</p>
+    <h2 id="ex-h">Exhibits, submitted without context</h2>
+    <div class="collage">
+      <figure><img src="exhibit-g.jpg" alt="Two friends on a harbour front, one giving a thumbs up" loading="lazy"><figcaption>Exhibit A</figcaption></figure>
+      <figure><img src="exhibit-a.jpg" alt="Isaac in a doorway of a small repair shop, talking to an older man" loading="lazy"><figcaption>Exhibit B</figcaption></figure>
+      <figure><img src="exhibit-e.jpg" alt="Two friends in sunglasses under a bamboo canopy, one pulling a serious face, one pouting" loading="lazy"><figcaption>Exhibit C</figcaption></figure>
+      <figure><img src="exhibit-d.jpg" alt="Two men posing with a red vintage Lancia Fulvia on a Zurich street" loading="lazy"><figcaption>Exhibit D</figcaption></figure>
+      <figure><img src="exhibit-b.jpg" alt="A film photo of four friends around a restaurant table" loading="lazy"><figcaption>Exhibit E</figcaption></figure>
+      <figure><img src="exhibit-f.jpg" alt="A baby in a bib and red trousers holding a broom" loading="lazy"><figcaption>Exhibit F</figcaption></figure>
+      <figure><img src="exhibit-c.jpg" alt="Three friends smiling at dusk on a restaurant terrace" loading="lazy"><figcaption>Exhibit G</figcaption></figure>
+      <figure><img src="exhibit-h.jpg" alt="A man standing waist-deep in a mountain lake giving two thumbs up" loading="lazy"><figcaption>Exhibit H</figcaption></figure>
+    </div>
+  </section>
+
+  <footer>Isaac's 30th Birthday Bash · Sat–Sun 20–21 March 2027 · Klosters-Serneus</footer>
+</div>
+
+<script>
+(function () {
+  // Paste your Formspree form address here (see README.txt, step 1).
+  var FORM_URL = "https://formspree.io/f/xzegbjej";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("rsvp-form"), attending = $("attending"), yes = $("yes-fields");
+  var statusEl = $("status"), submit = $("submit");
+
+  function syncFollowups() { yes.hidden = attending.value !== "yes"; }
+  attending.addEventListener("change", syncFollowups);
+  function setStatus(msg, cls) { statusEl.textContent = msg; statusEl.className = "status" + (cls ? " " + cls : ""); }
+
+  function readForm() {
+    return {
+      name: $("name").value.trim(),
+      attending: attending.value,
+      parking: attending.value === "yes" ? $("parking").value : "",
+      room: attending.value === "yes" ? $("room").value : "",
+      note: $("note").value.trim()
+    };
+  }
+  function asText(r) {
+    var lines = ["RSVP for Isaac's 30th, 20-21 March 2027", "Name: " + r.name,
+      "Coming: " + (r.attending === "yes" ? "Yes please" : "No, heart broken to miss out")];
+    if (r.attending === "yes") {
+      lines.push("Indoor car parking: " + (r.parking === "yes" ? "Yes" : "No"));
+      lines.push("Happy to share a room: " + (r.room === "yes" ? "Yes" : "No, prefer my own"));
+    }
+    if (r.note) lines.push("Note: " + r.note);
+    return lines.join("\n");
+  }
+  function showFallback(r, why) {
+    $("fallback").hidden = false;
+    $("fallback-hint").textContent = why;
+    $("fallback-text").value = asText(r);
+  }
+  $("copy").addEventListener("click", function () {
+    var ta = $("fallback-text");
+    function pick() { ta.focus(); ta.select(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(function () { $("copy").textContent = "Copied"; }, pick);
+    } else { pick(); }
+  });
+
+  /* calendar */
+  var EV = {
+    title: "Isaac's 30th Birthday Bash", start: "20270320", endExcl: "20270322",
+    where: "Mätteliweg, Klosters-Serneus, Graubünden, 7252",
+    about: "The chalet is on me. Just bring yourselves (and perhaps a bottle or two!)"
+  };
+  var BS = String.fromCharCode(92), CRLF = String.fromCharCode(13, 10);
+  function esc(s) { return s.split(",").join(BS + ",").split(";").join(BS + ";"); }
+  function googleUrl() {
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(EV.title) +
+      "&dates=" + EV.start + "/" + EV.endExcl + "&location=" + encodeURIComponent(EV.where) +
+      "&details=" + encodeURIComponent(EV.about);
+  }
+  function icsText() {
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Isaac 30th Birthday//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+      "UID:isaac-30th-" + EV.start + "@invite", "DTSTAMP:20261206T130000Z",
+      "DTSTART;VALUE=DATE:" + EV.start, "DTEND;VALUE=DATE:" + EV.endExcl,
+      "SUMMARY:" + esc(EV.title), "LOCATION:" + esc(EV.where), "DESCRIPTION:" + esc(EV.about),
+      "END:VEVENT", "END:VCALENDAR"].join(CRLF) + CRLF;
+  }
+  function showCal(on) {
+    $("cal").hidden = !on;
+    if (on) $("gcal").href = googleUrl();
+  }
+  $("ics").addEventListener("click", function () {
+    var blob = new Blob([icsText()], { type: "text/calendar" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "Isaacs-30th-birthday.ics";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    $("cal-msg").textContent = "Downloaded. Open the file to add it to your calendar.";
+  });
+
+  /* submit to Formspree */
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var r = readForm();
+    if (!r.name) { setStatus("Please add your name.", "err"); $("name").focus(); return; }
+    if (!r.attending) { setStatus("Please choose whether you're coming.", "err"); attending.focus(); return; }
+    if (r.attending === "yes" && !r.parking) { setStatus("Please answer the parking question.", "err"); $("parking").focus(); return; }
+    if (r.attending === "yes" && !r.room) { setStatus("Please answer the room question.", "err"); $("room").focus(); return; }
+    $("fallback").hidden = true;
+    var done = r.attending === "yes" ? "Got it. See you in Klosters!" : "Got it. Heart broken too, but thanks for letting me know.";
+    if (FORM_URL.indexOf("YOUR_FORM_ID") !== -1) {
+      setStatus("The form isn't connected yet.", "err"); showFallback(r, "Copy this and send it to Isaac instead."); return;
+    }
+    submit.disabled = true; setStatus("Sending…");
+    var payload = {
+      _subject: "RSVP: " + r.name + (r.attending === "yes" ? " (coming)" : " (can't come)"),
+      name: r.name,
+      coming: r.attending === "yes" ? "Yes please" : "No",
+      indoor_parking: r.attending === "yes" ? (r.parking === "yes" ? "Yes" : "No") : "",
+      share_room: r.attending === "yes" ? (r.room === "yes" ? "Happy to share" : "Prefers own room") : "",
+      note: r.note
+    };
+    fetch(FORM_URL, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (res) {
+        if (!res.ok) throw new Error("bad status");
+        setStatus(done, "ok"); showCal(r.attending === "yes");
+      })
+      .catch(function () {
+        setStatus("That didn't send.", "err");
+        showFallback(r, "Copy this and send it to Isaac instead.");
+        showCal(r.attending === "yes");
+      })
+      .then(function () { submit.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
